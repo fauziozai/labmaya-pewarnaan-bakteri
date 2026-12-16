@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Maya Biologi – Bentuk dan Pewarnaan Gram Bakteri</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#cfd8dc;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#10222b}
+#st{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:#f4f7f8;display:grid;grid-template-columns:270px 1fr 440px;grid-template-rows:56px 1fr;overflow:hidden;user-select:none;-webkit-user-select:none;transform-origin:center}
+header{grid-column:1/4;background:#0b3c49;color:#fff;display:flex;align-items:center;padding:0 18px;gap:16px}
+h1{font-size:19px;flex:1}
+.pt{font-size:14px;font-weight:700}
+.pb{width:280px;height:14px;background:#2c5f6b;border-radius:7px;overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+.p{padding:12px 14px;overflow:hidden;border-right:2px solid #b9c7cc}
+h2{font-size:15px;margin-bottom:8px;color:#0b3c49}
+ol{list-style:none}
+ol li{font-size:13.5px;padding:6px 8px;margin-bottom:5px;border-radius:8px;background:#fff;border:2px solid #b9c7cc;line-height:1.25}
+ol li.on{border-color:#e65100;background:#fff3e0;font-weight:700}
+ol li.ok{background:#d7f5dc;border-color:#1b7f3b}
+ol li.ok::before{content:"✓ ";font-weight:700;color:#1b7f3b}
+.tip{margin-top:10px;font-size:13px;background:#e3f2f7;border:2px solid #0b3c49;border-radius:8px;padding:8px;line-height:1.35}
+.b{font:inherit;font-weight:700;font-size:14px;padding:8px 10px;border-radius:8px;border:2px solid #0b3c49;background:#fff;color:#0b3c49;cursor:pointer;touch-action:manipulation}
+.b.sel{background:#0b3c49;color:#fff}
+.b:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;margin-bottom:10px}
+.row .b{flex:1;font-size:13px}
+.row .b small{display:block;font-weight:400;font-size:11.5px}
+#bench{position:relative;height:170px;background:#e8eef0;border:2px solid #b9c7cc;border-radius:10px;margin-bottom:10px}
+#slide{position:absolute;left:50%;top:44px;width:250px;height:84px;margin-left:-125px;background:rgba(190,225,240,.5);border:3px solid #5b8fa3;border-radius:6px;display:flex;align-items:center;justify-content:center}
+#slide.drop{border-color:#e65100;background:rgba(255,200,120,.5)}
+#sm{width:120px;height:46px;border-radius:50%}
+#sl{position:absolute;left:0;right:0;top:134px;text-align:center;font-size:12.5px;font-weight:700}
+#fl{position:absolute;left:50%;top:128px;margin-left:-150px;font-size:30px;opacity:0;transition:opacity .3s}
+#fl.on{opacity:1}
+#msg{min-height:50px;padding:8px 10px;border-radius:8px;border:2px solid #0b3c49;background:#fff;font-size:14px;line-height:1.3;margin-bottom:10px}
+#msg.e{border-color:#c62828;background:#ffebee}
+#msg.g{border-color:#1b7f3b;background:#e8f8ec}
+#tray{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.tool{background:#fff;border:2px solid #0b3c49;border-left-width:10px;border-radius:8px;padding:7px 8px;font-size:13.5px;font-weight:700;cursor:grab;touch-action:none;text-align:center}
+.tool span{display:block;font-size:22px}
+#gh{position:fixed;pointer-events:none;z-index:9;padding:8px 12px;background:#fff;border:2px solid #e65100;border-radius:8px;font-weight:700;font-size:14px;display:none}
+.sld{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700}
+.sld input{flex:1;height:28px}
+#cv{display:block;width:410px;height:270px;background:#fff;border:2px solid #0b3c49;border-radius:10px;touch-action:none;cursor:move}
+#obs{font-size:13px;line-height:1.35;height:82px;overflow:hidden;margin:6px 0}
+#rt{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+#rt th,#rt td{border:1.5px solid #5b7480;padding:3px 4px;text-align:left}
+#rt th{background:#0b3c49;color:#fff}
+#cmp{font-size:12px;line-height:1.3;margin-top:5px;font-weight:600}
+#ov{position:absolute;inset:0;background:rgba(5,25,32,.85);display:none;align-items:center;justify-content:center;z-index:20}
+#ov div{width:820px;max-height:620px;overflow:auto;background:#fff;border-radius:12px;padding:22px 26px;font-size:15px;line-height:1.45}
+#ov h2{font-size:20px}
+#ov li{margin:5px 0 5px 20px}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:sh .25s 2}
+</style>
+</head>
+<body>
+<div id="st">
+<header><h1>Lab Maya Biologi – Bentuk dan Pewarnaan Gram Bakteri (Fase E)</h1><span class="pt" id="pt">Progres 0/8</span><div class="pb"><i id="pf"></i></div></header>
+
+<section class="p">
+<h2>Langkah eksperimen</h2>
+<ol id="steps"></ol>
+<div class="tip"><b>Petunjuk:</b> seret alat atau bahan ke kaca objek (atau ketuk alat). Atur waktu alkohol, lalu bandingkan beberapa skenario pada tabel hasil.</div>
+</section>
+
+<section class="p">
+<h2>1. Pilih sampel bakteri</h2>
+<div class="row" id="smp"></div>
+<div id="bench">
+<div id="slide"><div id="sm"></div></div>
+<div id="fl">🔥</div>
+<div id="sl">Kaca objek</div>
+</div>
+<div id="msg">Pilih salah satu sampel bakteri untuk memulai.</div>
+<h2>2. Alat dan bahan</h2>
+<div id="tray"></div>
+<div class="sld"><label for="tm">Waktu alkohol:</label><input type="range" id="tm" min="0" max="30" value="10"><span id="tv">10 detik</span></div>
+</section>
+
+<section class="p" style="border-right:0">
+<h2>3. Mikroskop (geser untuk menggeser bidang pandang)</h2>
+<canvas id="cv" width="410" height="270"></canvas>
+<div class="row" style="margin:6px 0 0" id="mg"></div>
+<div id="obs"></div>
+<div class="row" style="margin:0">
+<button class="b" id="sv" disabled>Simpan hasil</button>
+<button class="b" id="rs">Ulangi</button>
+<button class="b" id="cc" disabled>Kesimpulan</button>
+</div>
+<table id="rt"></table>
+<div id="cmp"></div>
+</section>
+
+<div id="ov"><div id="ovb"></div></div>
+<div id="gh"></div>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var SEQ=['ose','bunsen','kv','iod','alk','saf'];
+var STEPS=['Pilih sampel bakteri','Buat olesan di kaca objek (ose)','Fiksasi di atas api Bunsen','Teteskan kristal violet','Teteskan larutan iodin','Bilas dengan alkohol 96%','Teteskan safranin','Amati di mikroskop'];
+var TOOLS={ose:['🥢','Ose','#555'],bunsen:['🔥','Bunsen','#e65100'],kv:['🧪','Kristal violet','#4a2c8f'],iod:['🧪','Larutan iodin','#8d5a1b'],alk:['🧪','Alkohol 96%','#4a90b8'],saf:['🧪','Safranin','#d81b60']};
+var SAMPLES={sa:{n:'Staphylococcus aureus',s:'Kokus (bulat, bergerombol)',g:'+',t:'c'},ec:{n:'Escherichia coli',s:'Basil (batang)',g:'-',t:'b'},sp:{n:'Spirillum volutans',s:'Spiral',g:'-',t:'s'}};
+var S={n:0,k:null,T:10,aT:10,mag:400,saved:false,res:[],px:0,py:0};
+var VIO='#4a2c8f',cells=[];
+
+function clamp(x){return Math.max(0,Math.min(1,x))}
+function rgb(h){return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+function mix(a,b,t){var x=rgb(a),y=rgb(b);return'rgb('+x.map(function(v,i){return Math.round(v+(y[i]-v)*t)}).join(',')+')'}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function decol(){if(!S.k)return 0;var g=SAMPLES[S.k].g;return g=='+'?clamp((S.aT-20)/10):clamp(S.aT/8)}
+function cellColor(){
+ if(S.n<4)return null;
+ if(S.n<6)return VIO;
+ var d=decol();
+ if(S.n==6)return mix(VIO,'#e6e1ea',d);
+ return mix(VIO,'#d81b60',d);
+}
+function colorName(){
+ if(S.n<2)return'-';
+ if(S.n<4)return'hampir tak berwarna';
+ var d=decol();
+ if(S.n<6)return'ungu';
+ if(S.n==6)return d<.2?'ungu':'ungu pucat/tak berwarna';
+ return d<.2?'ungu':d<.8?'ungu kemerahan':'merah muda';
+}
+
+function build(){
+ var r=rng(S.k=='sa'?11:S.k=='ec'?22:33);cells=[];
+ if(!S.k)return;
+ var t=SAMPLES[S.k].t;
+ for(var i=0;i<700;i++){
+  var a=r()*6.283,d=700*Math.sqrt(r()),x=Math.cos(a)*d,y=Math.sin(a)*d;
+  if(t=='c'){var m=4+Math.floor(r()*5);for(var j=0;j<m;j++)cells.push([x+(r()*2-1)*10,y+(r()*2-1)*10,0,'c'])}
+  else if(t=='b'){var m2=1+Math.floor(r()*3),an=r()*6.283;for(var j2=0;j2<m2;j2++)cells.push([x+(r()-.5)*16,y+(r()-.5)*16,an+(r()-.5)*.5,'b'])}
+  else cells.push([x,y,r()*6.283,'s']);
+ }
+}
+
+function draw(){
+ var c=$('cv'),x=c.getContext('2d'),W=410,H=270,cx=W/2,cy=H/2,R=128,k=S.mag/400;
+ x.clearRect(0,0,W,H);x.fillStyle='#10222b';x.fillRect(0,0,W,H);
+ x.save();x.beginPath();x.arc(cx,cy,R,0,6.283);x.clip();
+ x.fillStyle=S.n>=7?'#fbf3f6':'#f8f6fa';x.fillRect(0,0,W,H);
+ var col=cellColor(),un=col===null;
+ if(S.n<2){x.fillStyle='#10222b';x.font='bold 14px system-ui';x.textAlign='center';x.fillText('Belum ada preparat.',cx,cy-4);x.font='13px system-ui';x.fillText('Pilih sampel lalu buat olesan.',cx,cy+16)}
+ else{
+  x.lineCap='round';x.globalAlpha=un?.55:1;
+  x.fillStyle=x.strokeStyle=un?'#9d96a3':col;
+  for(var i=0;i<cells.length;i++){
+   var e=cells[i],sx=cx+S.px+e[0]*k,sy=cy+S.py+e[1]*k;
+   if(Math.abs(sx-cx)>R+20||Math.abs(sy-cy)>R+20)continue;
+   if(e[3]=='c'){x.beginPath();x.arc(sx,sy,4.5*k,0,6.283);x.fill()}
+   else if(e[3]=='b'){x.lineWidth=4.6*k;x.beginPath();x.moveTo(sx-Math.cos(e[2])*4*k,sy-Math.sin(e[2])*4*k);x.lineTo(sx+Math.cos(e[2])*4*k,sy+Math.sin(e[2])*4*k);x.stroke()}
+   else{x.lineWidth=2.2*k;x.beginPath();for(var q=0;q<=12;q++){var u=q/12,lx=(u-.5)*28*k,ly=Math.sin(u*9.42)*4.5*k;var px=sx+lx*Math.cos(e[2])-ly*Math.sin(e[2]),py=sy+lx*Math.sin(e[2])+ly*Math.cos(e[2]);q?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+  }
+  x.globalAlpha=1;
+ }
+ x.restore();
+ x.beginPath();x.arc(cx,cy,R,0,6.283);x.strokeStyle='#ffd23f';x.lineWidth=3;x.stroke();
+ x.fillStyle='#fff';x.font='bold 13px system-ui';x.textAlign='left';x.fillText('Perbesaran '+S.mag+'×',8,H-8);
+}
+
+function say(m,t){var e=$('msg');e.textContent=m;e.className=t||'';if(t=='e'){e.classList.add('shake');setTimeout(function(){e.classList.remove('shake')},600)}}
+
+function update(){
+ var h='';
+ for(var i=0;i<8;i++)h+='<li class="'+(i<S.n?'ok':i==S.n?'on':'')+'">'+STEPS[i]+'</li>';
+ $('steps').innerHTML=h;
+ $('pt').textContent='Progres '+S.n+'/8';$('pf').style.width=(S.n/8*100)+'%';
+ var col=cellColor();
+ $('sm').style.background=S.n<2?'transparent':(col?col:'rgba(150,140,160,.35)');
+ $('tm').disabled=S.n>=6;
+ $('tv').textContent=S.T+' detik';
+ var bs=document.querySelectorAll('#smp .b');for(var j=0;j<bs.length;j++)bs[j].classList.toggle('sel',bs[j].dataset.k==S.k);
+ var ms=document.querySelectorAll('#mg .b');for(var m=0;m<ms.length;m++)ms[m].classList.toggle('sel',+ms[m].dataset.m==S.mag);
+ $('sv').disabled=!(S.n>=8&&!S.saved);
+ $('cc').disabled=S.res.length<2;
+ var o='';
+ if(S.n<2)o='Belum ada preparat untuk diamati.';
+ else{
+  var sm=SAMPLES[S.k];
+  o=S.mag<400?'<b>Bentuk:</b> pada 100× sel tampak sebagai titik kecil, naikkan perbesaran.':'<b>Bentuk:</b> '+sm.s+'.';
+  o+='<br><b>Warna sel:</b> '+colorName()+'.';
+  if(S.n>=7){var pos=decol()<.5;o+='<br><b>Hasil:</b> '+(pos?'Gram positif':'Gram negatif')+'.';
+   if(pos!=(sm.g=='+'))o+=' <span style="color:#c62828;font-weight:700">Hasil keliru: waktu alkohol '+(sm.g=='+'?'terlalu lama':'terlalu singkat')+'. Ulangi dengan waktu lain.</span>';
+   else o+=' Sesuai dengan sifat sebenarnya ('+(sm.g=='+'?'dinding peptidoglikan tebal menahan warna ungu':'peptidoglikan tipis, warna ungu terbilas, safranin tampak merah')+').';
+  }else o+='<br>Lanjutkan langkah pewarnaan.';
+ }
+ $('obs').innerHTML=o;
+ var t='<tr><th>#</th><th>Sampel</th><th>Alkohol</th><th>Warna</th><th>Hasil</th></tr>';
+ S.res.forEach(function(r,i){t+='<tr><td>'+(i+1)+'</td><td>'+r.n+'</td><td>'+r.t+' dtk</td><td>'+r.c+'</td><td>'+r.r+'</td></tr>'});
+ $('rt').innerHTML=t;
+ var cm='';
+ if(S.res.length>=2){var a=S.res[S.res.length-2],b=S.res[S.res.length-1];
+  cm='Perbandingan #'+(S.res.length-1)+' dan #'+S.res.length+': '+(a.n==b.n?'sampel sama, ':'sampel berbeda, ')+'alkohol '+a.t+' dtk vs '+b.t+' dtk, warna '+a.c+' vs '+b.c+(a.r==b.r?'; hasil sama.':'; hasil berbeda.');}
+ $('cmp').textContent=cm;
+ draw();
+}
+
+function apply(t){
+ if(!S.k){say('Pilih sampel bakteri terlebih dahulu.','e');return}
+ if(S.n>=7){say('Pewarnaan selesai. Amati di mikroskop (pilih perbesaran), lalu simpan hasil.','e');return}
+ if(t!==SEQ[S.n-1]){say('Urutan belum tepat. Langkah berikutnya: '+STEPS[S.n]+'.','e');return}
+ S.n++;
+ var m={ose:'Sampel dioleskan tipis pada kaca objek.',bunsen:'Preparat difiksasi sehingga bakteri menempel pada kaca.',kv:'Semua sel berwarna ungu oleh kristal violet.',iod:'Iodin membentuk kompleks kristal violet–iodin dalam sel.',alk:'Alkohol bekerja selama '+S.T+' detik. Perhatikan warna sel sekarang.',saf:'Safranin mewarnai sel yang kehilangan warna ungu menjadi merah.'};
+ if(t=='alk')S.aT=S.T;
+ if(t=='bunsen'){$('fl').classList.add('on');setTimeout(function(){$('fl').classList.remove('on')},1800)}
+ say(m[t]+(S.n==7?' Sekarang amati di mikroskop.':''),'g');
+ update();
+}
+
+function newRun(){S.n=S.k?1:0;S.saved=false;S.px=S.py=0;S.aT=S.T;update()}
+
+(function(){
+ var h='';for(var k in SAMPLES)h+='<button class="b" data-k="'+k+'">'+SAMPLES[k].n+'<small>'+SAMPLES[k].s+'</small></button>';
+ $('smp').innerHTML=h;
+ var bs=document.querySelectorAll('#smp .b');
+ for(var i=0;i<bs.length;i++)bs[i].onclick=function(){S.k=this.dataset.k;build();S.px=S.py=0;S.n=1;S.saved=false;say('Sampel '+SAMPLES[S.k].n+' dipilih. Mulai dengan ose untuk membuat olesan.');update()};
+ var t='';for(var k2 in TOOLS)t+='<div class="tool" data-t="'+k2+'" style="border-left-color:'+TOOLS[k2][2]+'"><span>'+TOOLS[k2][0]+'</span>'+TOOLS[k2][1]+'</div>';
+ $('tray').innerHTML=t;
+ var tl=document.querySelectorAll('.tool');
+ for(var j=0;j<tl.length;j++)(function(el){
+  el.addEventListener('pointerdown',function(ev){
+   ev.preventDefault();var g=$('gh'),x0=ev.clientX,y0=ev.clientY,mv=false;
+   g.textContent=el.textContent;
+   function mvf(e){if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>8)mv=true;if(mv){g.style.display='block';g.style.left=(e.clientX+10)+'px';g.style.top=(e.clientY+10)+'px';var r=$('slide').getBoundingClientRect();$('slide').classList.toggle('drop',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)}}
+   function up(e){document.removeEventListener('pointermove',mvf);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);g.style.display='none';$('slide').classList.remove('drop');
+    var r=$('bench').getBoundingClientRect();
+    if(!mv||(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom))apply(el.dataset.t);
+    else say('Jatuhkan alat atau bahan di atas kaca objek.','e')}
+   document.addEventListener('pointermove',mvf);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+  });
+ })(tl[j]);
+ var mg='';[100,400,1000].forEach(function(v){mg+='<button class="b" data-m="'+v+'">'+v+'×</button>'});
+ $('mg').innerHTML=mg;
+ var mb=document.querySelectorAll('#mg .b');
+ for(var q=0;q<mb.length;q++)mb[q].onclick=function(){S.mag=+this.dataset.m;if(S.n==7){S.n=8;say('Pengamatan dilakukan. Catat bentuk dan warna sel, lalu simpan hasil.','g')}update()};
+ $('tm').oninput=function(){S.T=+this.value;update()};
+ $('rs').onclick=function(){$('tm').value=10;S.T=10;say(S.k?'Eksperimen diulang. Mulai lagi dengan ose, atau ubah waktu alkohol.':'Pilih sampel bakteri untuk memulai.');newRun()};
+ $('sv').onclick=function(){
+  var pos=decol()<.5;S.res.push({n:SAMPLES[S.k].n,t:S.aT,c:colorName(),r:pos?'Gram +':'Gram −'});S.saved=true;
+  say('Hasil disimpan. Ubah waktu alkohol atau ganti sampel, lalu bandingkan.','g');update()};
+ $('cc').onclick=function(){
+  var l='<h2>Kesimpulan eksperimen</h2><p style="margin:8px 0">Data yang kamu kumpulkan:</p><ul>';
+  S.res.forEach(function(r,i){var s;for(var k in SAMPLES)if(SAMPLES[k].n==r.n)s=SAMPLES[k];l+='<li>#'+(i+1)+' '+r.n+' ('+s.s+'), alkohol '+r.t+' detik: sel tampak '+r.c+' → '+r.r+(((r.r=='Gram +')==(s.g=='+'))?'.':' (hasil keliru akibat waktu alkohol).')+'</li>'});
+  l+='</ul><p style="margin:10px 0 4px"><b>Kesimpulan:</b></p><ul><li>Bentuk bakteri dikenali pada perbesaran tinggi: kokus (bulat), basil (batang), dan spiral.</li><li>Bakteri Gram positif memiliki peptidoglikan tebal sehingga kompleks kristal violet–iodin bertahan dan sel tetap ungu.</li><li>Bakteri Gram negatif memiliki peptidoglikan tipis dan membran luar berlipid; alkohol melarutkan warna ungu, lalu safranin mewarnai sel menjadi merah.</li><li>Waktu pencucian alkohol memengaruhi hasil: terlalu singkat membuat Gram negatif tampak ungu, terlalu lama membuat Gram positif tampak merah.</li></ul><p style="margin-top:12px"><button class="b" id="cl">Tutup</button></p>';
+  $('ovb').innerHTML=l;$('ov').style.display='flex';$('cl').onclick=function(){$('ov').style.display='none'}};
+ var cv=$('cv'),dr=null;
+ cv.addEventListener('pointerdown',function(e){dr=[e.clientX,e.clientY,S.px,S.py];cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',function(e){if(!dr)return;var sc=$('st').getBoundingClientRect().width/1280;S.px=Math.max(-300,Math.min(300,dr[2]+(e.clientX-dr[0])/sc));S.py=Math.max(-300,Math.min(300,dr[3]+(e.clientY-dr[1])/sc));draw()});
+ cv.addEventListener('pointerup',function(){dr=null});
+ cv.addEventListener('pointercancel',function(){dr=null});
+ function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);$('st').style.transform='translate(-50%,-50%) scale('+k+')'}
+ addEventListener('resize',fit);fit();
+ update();
+})();
+</script>
+</body>
+</html>
